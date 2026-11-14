@@ -134,7 +134,7 @@ Numbered scenarios made to be watched (and recorded). None gives an end time: ea
 | [01-skeletons-evo-vs-mother-witch.json](01-skeletons-evo-vs-mother-witch.json) | **20 evolved Skeletons vs 20 Mother Witches.** Side 0 drops 20 evolved Skeletons and side 1 20 Mother Witches on the same tick, each card in its own column across the arena's width. |
 | [02-golem-wall.json](02-golem-wall.json) | **Golem Wall.** 10 Golems shoulder to shoulder (side 0) walk into 20 Skeleton Armies (side 1). |
 | [03-sparky-firing-squad.json](03-sparky-firing-squad.json) | **Sparky Firing Squad.** 10 Sparkys in a line (side 1) hold the bridge against 30 Barbarians charging across (side 0). |
-| [04-balloon-storm.json](04-balloon-storm.json) | **Balloon Storm.** 20 Balloons in one lane (side 0) against 20 Musketeers waiting for them (side 1). |
+| [04-balloon-storm.json](04-balloon-storm.json) | **Balloon Storm.** 30 Balloons in one lane (side 0) against 30 Musketeers waiting for them (side 1). |
 | [05-hog-train.json](05-hog-train.json) | **Hog Train.** 40 Hog Riders, one every tenth of a second, down one lane (side 0) at level 16 towers (side 1). |
 | [06-rocket-rain.json](06-rocket-rain.json) | **Rocket Rain.** 15 Rockets on the enemy king at once (side 0). Over in seconds. |
 | [07-mega-knight-party.json](07-mega-knight-party.json) | **Mega Knight Party.** 20 Mega Knights (side 0) jump into 30 Goblin Gangs (side 1). |

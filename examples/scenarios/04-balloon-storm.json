@@ -1,22 +1,22 @@
 {
   "crforgeScenario": 1,
   "name": "Balloon Storm",
-  "description": "20 Balloons in one lane (side 0) against 20 Musketeers waiting for them (side 1).",
+  "description": "30 Balloons in one lane (side 0) against 30 Musketeers waiting for them (side 1).",
   "plays": [
     {
       "side": 0,
       "card": "Balloon",
       "grid": {
         "from": [
-          12.5,
-          10.5
+          11.5,
+          9.5
         ],
         "to": [
           16.5,
           14.5
         ],
-        "columns": 5,
-        "rows": 4
+        "columns": 6,
+        "rows": 5
       },
       "time": 2
     },
@@ -30,10 +30,10 @@
         ],
         "to": [
           16.5,
-          23.5
+          24.5
         ],
-        "columns": 5,
-        "rows": 4
+        "columns": 6,
+        "rows": 5
       },
       "time": 2
     }
