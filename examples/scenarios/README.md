@@ -140,7 +140,7 @@ Numbered scenarios made to be watched (and recorded). None gives an end time: ea
 | [06-rocket-rain.json](06-rocket-rain.json) | **Rocket Rain.** 120 Rockets rain on side 1's half, one every tenth of a second, at random points, until the king falls. |
 | [07-mega-knight-party.json](07-mega-knight-party.json) | **Mega Knight Party.** 20 Mega Knights (side 0) jump into 30 Goblin Gangs (side 1). |
 | [08-inferno-meltdown.json](08-inferno-meltdown.json) | **Inferno Meltdown.** 16 Inferno Dragons (side 1) melt 14 Golems (side 0). |
-| [09-stun-lock.json](09-stun-lock.json) | **Stun Lock.** 18 Electro Wizards (side 1) against 18 P.E.K.K.As (side 0). |
+| [09-stun-lock.json](09-stun-lock.json) | **Stun Lock.** 54 Electro Wizards (side 1) against 18 P.E.K.K.As (side 0). |
 | [10-graveyard-everywhere.json](10-graveyard-everywhere.json) | **Graveyard Everywhere.** 10 Graveyards cover side 1's half (cast by side 0); side 1's towers fight back. |
 | [11-hound-pop.json](11-hound-pop.json) | **Hound Pop.** 14 Lava Hounds (side 0) fly into 30 Baby Dragons (side 1), then the pups. |
 | [12-horde-vs-horde.json](12-horde-vs-horde.json) | **Horde vs Horde.** 20 Minion Hordes a side, one row each, on the same tick. |

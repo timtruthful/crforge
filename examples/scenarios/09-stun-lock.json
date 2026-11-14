@@ -1,7 +1,7 @@
 {
   "crforgeScenario": 1,
   "name": "Stun Lock",
-  "description": "18 Electro Wizards (side 1) against 18 P.E.K.K.As (side 0).",
+  "description": "54 Electro Wizards (side 1) against 18 P.E.K.K.As (side 0).",
   "plays": [
     {
       "side": 0,
@@ -25,15 +25,15 @@
       "card": "ElectroWizard",
       "grid": {
         "from": [
-          2.5,
-          19.5
+          1.5,
+          18.5
         ],
         "to": [
-          15.5,
+          16.5,
           23.5
         ],
-        "columns": 6,
-        "rows": 3
+        "columns": 9,
+        "rows": 6
       },
       "time": 5
     }
