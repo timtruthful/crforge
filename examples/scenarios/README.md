@@ -110,18 +110,19 @@ Each entry of `plays` is one card, played once or many times:
 | `form` | `basic`, `evolved` or `hero`. It picks that form's row of `card`: `"card": "Skeletons", "form": "evolved"` is `Skeletons_EV1`, and `hero` adds `_hero`. | `basic` |
 | `level` | The card's level, 1 to 16. | 11 |
 | `time` or `tick` | When the card is dropped, in seconds or ticks from the start. It deploys 20 ticks (1 s) later, as every play does in the game. | 0 |
-| `at`, `line` or `grid` | Where. Give exactly one. See below. | required |
+| `at`, `line`, `grid` or `scatter` | Where. Give exactly one. See below. | required |
 | `count` | How many copies. | 1 (`at`), all points (`grid`) |
 | `every` or `everyTicks` | The gap between successive copies, in seconds or ticks. | 0: all copies on one tick |
 | `comment` | Free text, ignored. | none |
 
 Positions are in tiles, as `[x, y]`. x runs 0 to 18 across the arena and y runs 0 to 32 along it, from side 0's end. Fractions are allowed. A tile's centre is at `.5`, so `[3.5, 10.5]` is the centre of the tile 3 across and 10 along. The battle works out each play's placement as the game does: it snaps the point to the placement grid and moves or refuses a troop placed where it may not go, such as on the other side's half or on a tower. Spells may be cast anywhere. A play the battle refuses is listed in the recent events and creates nothing.
 
-The three layouts:
+The four layouts:
 
 - `"at": [x, y]` places every copy at one point. With `count` greater than 1, the copies are stacked there, and `every` spaces them in time.
 - `"line": { "from": [x, y], "to": [x, y] }` with `count` places `count` copies evenly from `from` to `to`, both ends included. A horizontal line makes a row of columns, and a vertical one makes a file.
 - `"grid": { "from": [x, y], "to": [x, y], "columns": c, "rows": r }` places a copy on each point of a `c` by `r` grid with corners `from` and `to`. It fills row by row from `from`. A `count` below `c × r` takes only the first points.
+- `"scatter": { "from": [x, y], "to": [x, y] }` with `count` places `count` copies at random points inside the rectangle with corners `from` and `to`. The points are drawn from the scenario's `seed`, so a file plays the same every time. Change the `seed` for another draw.
 
 Plays run in the order they are dropped. Plays dropped on the same tick run in the file's order. A scenario expands to at most 2000 plays. When it gives an end, every play must deploy by then.
 
@@ -136,7 +137,7 @@ Numbered scenarios made to be watched (and recorded). None gives an end time: ea
 | [03-sparky-firing-squad.json](03-sparky-firing-squad.json) | **Sparky Firing Squad.** 10 Sparkys in a line (side 1) hold the bridge against 30 Barbarians charging across (side 0). |
 | [04-balloon-storm.json](04-balloon-storm.json) | **Balloon Storm.** 30 Balloons in one lane (side 0) against 30 Musketeers waiting for them (side 1). |
 | [05-hog-train.json](05-hog-train.json) | **Hog Train.** 40 Hog Riders, one every tenth of a second, down one lane (side 0) at level 16 towers (side 1). |
-| [06-rocket-rain.json](06-rocket-rain.json) | **Rocket Rain.** 15 Rockets on the enemy king at once (side 0). Over in seconds. |
+| [06-rocket-rain.json](06-rocket-rain.json) | **Rocket Rain.** 120 Rockets rain on side 1's half, one every tenth of a second, at random points, until the king falls. |
 | [07-mega-knight-party.json](07-mega-knight-party.json) | **Mega Knight Party.** 20 Mega Knights (side 0) jump into 30 Goblin Gangs (side 1). |
 | [08-inferno-meltdown.json](08-inferno-meltdown.json) | **Inferno Meltdown.** 16 Inferno Dragons (side 1) melt 14 Golems (side 0). |
 | [09-stun-lock.json](09-stun-lock.json) | **Stun Lock.** 18 Electro Wizards (side 1) against 18 P.E.K.K.As (side 0). |
@@ -160,7 +161,7 @@ Numbered scenarios made to be watched (and recorded). None gives an end time: ea
 | [hog-train.json](hog-train.json) | Five Hog Riders half a second apart, against weaker towers on the other side, and a later answer (`every`, per-side `towers`, `level`, `time`). |
 | [archer-grid-vs-pekka.json](archer-grid-vs-pekka.json) | A grid of Archers against a P.E.K.K.A and an evolved Knight, then a Fireball (`grid`, a spell). |
 
-`ExampleScenariosTest` (desktop) opens each file in this folder, as the viewer does, and plays its first 30 seconds, checking that every play is placed. A new file in this folder is tested the same way.
+`ExampleScenariosTest` (desktop) opens each file in this folder, as the viewer does, and plays its first 30 seconds, checking that every play is placed, unless the match refused it by its own rules (it was already decided, or the side's king had fallen). A new file in this folder is tested the same way.
 
 ## Limits
 

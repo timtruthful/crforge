@@ -103,9 +103,11 @@ public record ScenarioScript(
           "at",
           "line",
           "grid",
+          "scatter",
           "comment");
   private static final Set<String> LINE_FIELDS = Set.of("from", "to");
   private static final Set<String> GRID_FIELDS = Set.of("from", "to", "columns", "rows");
+  private static final Set<String> SCATTER_FIELDS = Set.of("from", "to");
 
   /**
    * One card play of the scenario, after its layout is expanded.
@@ -189,6 +191,9 @@ public record ScenarioScript(
     private final List<String> errors = new ArrayList<>();
     private BattleRecords records;
 
+    /** The scenario's seed, which the scatter layout's points are drawn from. */
+    private int seed;
+
     Reader(GameTables tables) {
       this.tables = tables;
     }
@@ -205,10 +210,9 @@ public record ScenarioScript(
       unknownFields(root, TOP_FIELDS, "");
       String name = text(root, "name", "");
       String description = text(root, "description", "");
-      int seed = 0;
       if (root.has("seed")) {
         if (root.get("seed").isInt()) {
-          seed = root.get("seed").asInt();
+          this.seed = root.get("seed").asInt();
         } else {
           errors.add("seed: must be a whole number, got " + root.get("seed"));
         }
@@ -258,7 +262,7 @@ public record ScenarioScript(
             new Play(
                 "cmd" + i, p.entry(), p.side(), p.card(), p.level(), p.dropTick(), p.x(), p.y()));
       }
-      return new ScenarioScript(name, description, seed, towers, attack, endTick, out);
+      return new ScenarioScript(name, description, this.seed, towers, attack, endTick, out);
     }
 
     private record Pending(
@@ -358,7 +362,7 @@ public record ScenarioScript(
       } else if (node.has("every")) {
         every = seconds(node.get("every"), path + ".every", 0, 0);
       }
-      List<int[]> points = points(node, path);
+      List<int[]> points = points(node, path, i);
       if (errors.size() > before) {
         return;
       }
@@ -524,15 +528,22 @@ public record ScenarioScript(
       return prev[b.length()];
     }
 
-    /** The play's points in game units, from {@code at}, {@code line} or {@code grid}. */
-    private List<int[]> points(JsonNode node, String path) {
+    /**
+     * The play's points in game units, from {@code at}, {@code line}, {@code grid} or {@code
+     * scatter}.
+     */
+    private List<int[]> points(JsonNode node, String path, int entry) {
       int layouts =
-          (node.has("at") ? 1 : 0) + (node.has("line") ? 1 : 0) + (node.has("grid") ? 1 : 0);
+          (node.has("at") ? 1 : 0)
+              + (node.has("line") ? 1 : 0)
+              + (node.has("grid") ? 1 : 0)
+              + (node.has("scatter") ? 1 : 0);
       if (layouts != 1) {
         errors.add(
             path
                 + ": give exactly one of at (a point), line (count points from one point to"
-                + " another) or grid (columns by rows)"
+                + " another), grid (columns by rows) or scatter (count points at random in a"
+                + " rectangle)"
                 + (layouts == 0 ? ", none is given" : ", " + layouts + " are given"));
         return List.of();
       }
@@ -574,6 +585,32 @@ public record ScenarioScript(
         for (int k = 0; k < count; k++) {
           double f = count == 1 ? 0 : (double) k / (count - 1);
           points.add(units(new double[] {lerp(from[0], to[0], f), lerp(from[1], to[1], f)}));
+        }
+      } else if (node.has("scatter")) {
+        JsonNode scatter = node.get("scatter");
+        if (!scatter.isObject()) {
+          errors.add(path + ".scatter: must be an object with from and to");
+          return List.of();
+        }
+        unknownFields(scatter, SCATTER_FIELDS, path + ".scatter.");
+        double[] from = point(scatter.path("from"), path + ".scatter.from");
+        double[] to = point(scatter.path("to"), path + ".scatter.to");
+        if (count == null) {
+          errors.add(path + ".count: a scatter needs a count, the number of points in it");
+          return List.of();
+        }
+        if (from == null || to == null) {
+          return List.of();
+        }
+        // Drawn from the scenario's seed and the entry's place, so a file always plays the same.
+        java.util.Random random = new java.util.Random(31L * seed + entry);
+        for (int k = 0; k < count; k++) {
+          points.add(
+              units(
+                  new double[] {
+                    lerp(from[0], to[0], random.nextDouble()),
+                    lerp(from[1], to[1], random.nextDouble())
+                  }));
         }
       } else {
         JsonNode grid = node.get("grid");

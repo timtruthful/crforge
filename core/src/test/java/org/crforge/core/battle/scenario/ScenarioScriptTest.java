@@ -103,6 +103,33 @@ class ScenarioScriptTest {
   }
 
   @Test
+  void aScatterDrawsItsPointsInsideItsRectangleTheSameForTheSameSeed() {
+    String text =
+        "{'crforgeScenario': 1, 'seed': %d, 'plays': [{'side': 0, 'card': 'Rocket', 'count': 50,"
+            + " 'scatter': {'from': [1, 18], 'to': [17, 31]}}]}";
+    ScenarioScript once = read(String.format(text, 7));
+    ScenarioScript again = read(String.format(text, 7));
+    ScenarioScript other = read(String.format(text, 8));
+
+    assertThat(once.plays())
+        .hasSize(50)
+        .allSatisfy(
+            play -> {
+              assertThat(play.x()).isBetween(1000, 17000);
+              assertThat(play.y()).isBetween(18000, 31000);
+            });
+    assertThat(again.plays()).isEqualTo(once.plays());
+    assertThat(other.plays()).isNotEqualTo(once.plays());
+    assertThat(
+            problems(
+                "{'crforgeScenario': 1, 'plays': [{'side': 0, 'card': 'Rocket',"
+                    + " 'scatter': {'from': [1, 18], 'to': [17, 31]}}]}"))
+        .singleElement()
+        .asString()
+        .startsWith("plays[0].count: a scatter needs a count");
+  }
+
+  @Test
   void timesAreSecondsOrTicksAndEverySpacesTheCopiesAndPlaysRunInDropOrder() {
     ScenarioScript script =
         read(
