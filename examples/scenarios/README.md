@@ -137,19 +137,19 @@ Numbered scenarios made to be watched (and recorded). None gives an end time: ea
 | [04-balloon-storm.json](04-balloon-storm.json) | **Balloon Storm.** 20 Balloons in one lane (side 0) against 20 Musketeers waiting for them (side 1). |
 | [05-hog-train.json](05-hog-train.json) | **Hog Train.** 40 Hog Riders, one every tenth of a second, down one lane (side 0) at level 16 towers (side 1). |
 | [06-rocket-rain.json](06-rocket-rain.json) | **Rocket Rain.** 15 Rockets on the enemy king at once (side 0). Over in seconds. |
-| [07-mega-knight-party.json](07-mega-knight-party.json) | **Mega Knight Party.** 15 Mega Knights (side 0) jump into 20 Goblin Gangs (side 1). |
-| [08-inferno-meltdown.json](08-inferno-meltdown.json) | **Inferno Meltdown.** 10 Inferno Dragons (side 1) melt 10 Golems (side 0). |
-| [09-stun-lock.json](09-stun-lock.json) | **Stun Lock.** 12 Electro Wizards (side 1) against 12 P.E.K.K.As (side 0). |
+| [07-mega-knight-party.json](07-mega-knight-party.json) | **Mega Knight Party.** 20 Mega Knights (side 0) jump into 30 Goblin Gangs (side 1). |
+| [08-inferno-meltdown.json](08-inferno-meltdown.json) | **Inferno Meltdown.** 16 Inferno Dragons (side 1) melt 14 Golems (side 0). |
+| [09-stun-lock.json](09-stun-lock.json) | **Stun Lock.** 18 Electro Wizards (side 1) against 18 P.E.K.K.As (side 0). |
 | [10-graveyard-everywhere.json](10-graveyard-everywhere.json) | **Graveyard Everywhere.** 10 Graveyards cover side 1's half (cast by side 0); side 1's towers fight back. |
-| [11-hound-pop.json](11-hound-pop.json) | **Hound Pop.** 10 Lava Hounds (side 0) fly into 20 Baby Dragons (side 1), then the pups. |
+| [11-hound-pop.json](11-hound-pop.json) | **Hound Pop.** 14 Lava Hounds (side 0) fly into 30 Baby Dragons (side 1), then the pups. |
 | [12-horde-vs-horde.json](12-horde-vs-horde.json) | **Horde vs Horde.** 20 Minion Hordes a side, one row each, on the same tick. |
 | [13-royal-siege-line.json](13-royal-siege-line.json) | **Royal Siege Line.** 18 Royal Giants (side 0), one per column, march on side 1's towers. |
-| [14-evo-vs-basic-witch.json](14-evo-vs-basic-witch.json) | **Evo vs Basic.** 10 evolved Witches (side 0) against 10 plain Witches (side 1): the evolution, side by side. |
+| [14-evo-vs-basic-witch.json](14-evo-vs-basic-witch.json) | **Evo vs Basic.** 18 evolved Witches (side 0) against 18 plain Witches (side 1): the evolution, side by side. |
 | [15-level-1-army-vs-level-16-pekka.json](15-level-1-army-vs-level-16-pekka.json) | **Level 1 Army vs Level 16 P.E.K.K.A.** 30 level 1 Knights (side 0) against one level 16 P.E.K.K.A (side 1). |
-| [16-barrel-barrage.json](16-barrel-barrage.json) | **Barrel Barrage.** 18 Princesses in a line (side 0); side 1 throws 18 Goblin Barrels into them, one every quarter second. |
+| [16-barrel-barrage.json](16-barrel-barrage.json) | **Barrel Barrage.** 27 Princesses in three rows (side 0); side 1 throws 27 Goblin Barrels into them, one every fifth of a second. |
 | [17-lightning-show.json](17-lightning-show.json) | **Lightning Show.** A 10 by 4 grid of Archers (side 0); side 1 drops 10 Lightnings on them, one every 0.3 seconds. |
-| [18-elite-rush-vs-ice.json](18-elite-rush-vs-ice.json) | **Elite Rush vs Ice.** 10 Elite Barbarians (side 0) charge into 20 Ice Spirits (side 1). |
-| [19-bandit-dash-chain.json](19-bandit-dash-chain.json) | **Bandit Dash Chain.** 15 Bandits (side 0) dash into 15 Valkyries (side 1). |
+| [18-elite-rush-vs-ice.json](18-elite-rush-vs-ice.json) | **Elite Rush vs Ice.** 16 Elite Barbarians (side 0) charge into 30 Ice Spirits (side 1). |
+| [19-bandit-dash-chain.json](19-bandit-dash-chain.json) | **Bandit Dash Chain.** 24 Bandits (side 0) dash into 24 Valkyries (side 1). |
 | [20-champion-showdown.json](20-champion-showdown.json) | **Champion Showdown.** One Boss Bandit (side 1) against 20 Skeleton Armies (side 0). |
 
 ## The format examples

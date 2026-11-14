@@ -1,12 +1,11 @@
 {
   "crforgeScenario": 1,
   "name": "Mega Knight Party",
-  "description": "15 Mega Knights (side 0) jump into 20 Goblin Gangs (side 1).",
+  "description": "20 Mega Knights (side 0) jump into 30 Goblin Gangs (side 1).",
   "plays": [
     {
       "side": 1,
       "card": "GoblinGang",
-      "count": 20,
       "grid": {
         "from": [
           1.5,
@@ -14,26 +13,27 @@
         ],
         "to": [
           16.5,
-          21.5
+          22.5
         ],
         "columns": 10,
-        "rows": 2
+        "rows": 3
       },
       "time": 2
     },
     {
       "side": 0,
       "card": "MegaKnight",
-      "count": 15,
-      "line": {
+      "grid": {
         "from": [
           1.5,
-          13.5
+          11.5
         ],
         "to": [
           16.5,
           13.5
-        ]
+        ],
+        "columns": 10,
+        "rows": 2
       },
       "time": 4
     }

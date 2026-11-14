@@ -1,38 +1,40 @@
 {
   "crforgeScenario": 1,
   "name": "Evo vs Basic",
-  "description": "10 evolved Witches (side 0) against 10 plain Witches (side 1): the evolution, side by side.",
+  "description": "18 evolved Witches (side 0) against 18 plain Witches (side 1): the evolution, side by side.",
   "plays": [
     {
       "side": 0,
       "card": "Witch",
       "form": "evolved",
-      "count": 10,
-      "line": {
+      "grid": {
         "from": [
           1.5,
-          13.5
+          11.5
         ],
         "to": [
           16.5,
           13.5
-        ]
+        ],
+        "columns": 9,
+        "rows": 2
       },
       "time": 2
     },
     {
       "side": 1,
       "card": "Witch",
-      "count": 10,
-      "line": {
+      "grid": {
         "from": [
           1.5,
           18.5
         ],
         "to": [
           16.5,
-          18.5
-        ]
+          20.5
+        ],
+        "columns": 9,
+        "rows": 2
       },
       "time": 2
     }

@@ -75,12 +75,12 @@ class ExampleScenariosTest {
     ReplayPlayer player =
         new ReplayPlayer(ReplayFile.read(file, Replays.tables()), Replays.tables());
 
-    while (player.getSession().tick() < 25) {
+    while (player.getSession().tick() < 65) {
       assertThat(player.step()).isTrue();
     }
 
     List<Standard1v1Battle.Play> plays = player.getSession().getBattle().getPlays();
-    assertThat(plays).hasSize(40).allMatch(play -> play.tick() == 20 && play.result().placed());
+    assertThat(plays).hasSize(40).allMatch(play -> play.tick() == 60 && play.result().placed());
     assertThat(plays.stream().filter(play -> play.side() == 0)).hasSize(20);
     List<EntityView> units =
         BattleAdapter.frame(player.getSession()).entities().stream()
