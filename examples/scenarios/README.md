@@ -150,7 +150,7 @@ Numbered scenarios made to be watched (and recorded). None gives an end time: ea
 | [16-barrel-barrage.json](16-barrel-barrage.json) | **Barrel Barrage.** 27 Princesses in three rows (side 0); side 1 throws 27 Goblin Barrels into them, one every fifth of a second. |
 | [17-lightning-show.json](17-lightning-show.json) | **Lightning Show.** A 10 by 4 grid of Archers (side 0); side 1 drops 10 Lightnings on them, one every 0.3 seconds. |
 | [18-elite-rush-vs-ice.json](18-elite-rush-vs-ice.json) | **Elite Rush vs Ice.** 16 Elite Barbarians (side 0) charge into 30 Ice Spirits (side 1). |
-| [19-bandit-dash-chain.json](19-bandit-dash-chain.json) | **Bandit Dash Chain.** 24 Bandits (side 0) dash into 24 Valkyries (side 1); each side drops its units 0.4 seconds apart, both starting together. |
+| [19-bandit-dash-chain.json](19-bandit-dash-chain.json) | **Bandit Dash Chain.** 24 Bandits (side 0) dash into 24 Valkyries (side 1), each side in one row across the arena, its units dropped 0.4 seconds apart, both starting together. |
 | [20-champion-showdown.json](20-champion-showdown.json) | **Champion Showdown.** One Boss Bandit (side 1) against 20 Skeleton Armies (side 0). |
 
 ## The format examples

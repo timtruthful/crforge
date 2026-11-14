@@ -1,22 +1,21 @@
 {
   "crforgeScenario": 1,
   "name": "Bandit Dash Chain",
-  "description": "24 Bandits (side 0) dash into 24 Valkyries (side 1); each side drops its units 0.4 seconds apart, both starting together.",
+  "description": "24 Bandits (side 0) dash into 24 Valkyries (side 1), each side in one row across the arena, its units dropped 0.4 seconds apart, both starting together.",
   "plays": [
     {
       "side": 1,
       "card": "Valkyrie",
-      "grid": {
+      "count": 24,
+      "line": {
         "from": [
-          1.5,
-          19.5
+          0.5,
+          20.5
         ],
         "to": [
-          16.5,
-          22.5
-        ],
-        "columns": 8,
-        "rows": 3
+          17.5,
+          20.5
+        ]
       },
       "time": 2,
       "every": 0.4
@@ -24,17 +23,16 @@
     {
       "side": 0,
       "card": "Assassin",
-      "grid": {
+      "count": 24,
+      "line": {
         "from": [
-          1.5,
-          10.5
+          0.5,
+          12.5
         ],
         "to": [
-          16.5,
-          13.5
-        ],
-        "columns": 8,
-        "rows": 3
+          17.5,
+          12.5
+        ]
       },
       "time": 2,
       "every": 0.4
