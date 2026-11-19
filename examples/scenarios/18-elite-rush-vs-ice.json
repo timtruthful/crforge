@@ -1,7 +1,7 @@
 {
   "crforgeScenario": 1,
   "name": "Elite Rush vs Ice",
-  "description": "16 Elite Barbarians (side 0) charge into 30 Ice Spirits (side 1).",
+  "description": "16 Elite Barbarians (side 0) charge into 48 Ice Spirits (side 1), thrown one every fifth of a second.",
   "plays": [
     {
       "side": 0,
@@ -32,10 +32,11 @@
           16.5,
           21.5
         ],
-        "columns": 10,
-        "rows": 3
+        "columns": 12,
+        "rows": 4
       },
-      "time": 3.5
+      "time": 3.5,
+      "every": 0.2
     }
   ]
 }
