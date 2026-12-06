@@ -144,31 +144,6 @@ A replay plays only on the tables of the data version it was recorded on. When t
 
 The plays are the replay's own: cards cannot be selected or played in the viewer. More in [Replays](docs/architecture.md#replays).
 
-## Drawing with a downloaded plugin
-
-The arena can be drawn by a presentation plugin instead of the built-in visualizer: a jar file you download, given at launch with `--plugin <jar>`. It works with the debug screen and the replay viewer alike, and is combined with the other arguments in the one `--args`:
-
-```bash
-./gradlew :desktop:run -Pcrforge.assetSource=<source> --args="--plugin <file.jar>"
-./gradlew :desktop:run -Pcrforge.assetSource=<source> --args="--plugin <file.jar> --replay <file>"
-```
-
-crforge checks the jar before loading anything of it. A jar declares, in its manifest, the presentation API version it was built for (`Crforge-Presentation-Api: <major>.<minor>`), and crforge runs one built for its own major version and its own minor version or an older one. A jar built for another major version or a newer minor, one that declares no version, a file that is missing or no jar, and a jar that names no plugin are refused: the launch stops with a message that names the jar and says why and what to update, and exits with code 4. Without `--plugin`, crforge runs as it always has. More in [Presentation plugins](docs/architecture.md#presentation-plugins).
-
-### On Windows, from a plain clone
-
-You need Git and a Java 21 JDK (for example Eclipse Temurin 21), with `JAVA_HOME` set to it. Put the jar you downloaded at a path without spaces, such as `C:\crforge-plugins\renderer.jar`. In Command Prompt:
-
-```bat
-git clone https://github.com/timtruthful/crforge.git
-cd crforge
-gradlew.bat :desktop:run -Pcrforge.assetSource=cdn --args="--plugin C:\crforge-plugins\renderer.jar"
-```
-
-In PowerShell, run it as `.\gradlew.bat` and quote the property, which PowerShell would otherwise split at its dot: `.\gradlew.bat :desktop:run "-Pcrforge.assetSource=cdn" --args="--plugin C:\crforge-plugins\renderer.jar"`.
-
-The first run downloads Gradle and the game's files (`cdn` is the opt-in to fetch them from the game's asset CDN) and builds the game tables in `%USERPROFILE%\.crforge`, which takes a while; later runs start at once. To watch the example replay with the plugin, add `--replay` and the replay's full path inside the same quotes: `--args="--plugin C:\crforge-plugins\renderer.jar --replay C:\crforge\examples\17.456.261206\battles\scripted_ladder\scenario.json"` for a clone in `C:\crforge`.
-
 ## Modules
 
 | Module        | Description                                                                                 |
@@ -177,11 +152,10 @@ The first run downloads Gradle and the game's files (`cdn` is the opt-in to fetc
 | `desktop`     | LibGDX debug visualizer for watching and interacting with matches                           |
 | `conformance` | Checks the battle core against recorded reference battles ([README](conformance/README.md)) |
 | `env`         | The reinforcement learning environment: a vector of battles behind flat buffers ([docs](docs/environment.md)) |
-| `presentation-api` | What a plugin that draws a battle is given: engine-agnostic, read-only frames, tick by tick. With no plugin, the visualizer draws as always ([docs](docs/architecture.md#presentation-plugins)) |
 | `tables`      | The table decoder: builds the game tables of a data version from the game's files           |
 | `python/`     | The `crforge-env` Python package: the environment's vector and wrappers for Python trainers, and a minimal PPO trainer as an example ([README](python/README.md)) |
 
-`core` has no GUI dependencies. `conformance` and `env` depend on `core` only, `desktop` on `core`, `env` and `presentation-api` (and ONNX Runtime, for a model opponent), and `tables` and `presentation-api` on nothing in the project. `python/` is not a Gradle module: it runs the `env` module's installed jars in the JVM. The recorded battles live in a separate game data repository, at the commit `crforge-data.lock` names.
+`core` has no GUI dependencies. `conformance` and `env` depend on `core` only, `desktop` on `core` and `env` (and ONNX Runtime, for a model opponent), and `tables` on nothing in the project. `python/` is not a Gradle module: it runs the `env` module's installed jars in the JVM. The recorded battles live in a separate game data repository, at the commit `crforge-data.lock` names.
 
 ## Docs
 
