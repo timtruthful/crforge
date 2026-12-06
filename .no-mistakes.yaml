@@ -16,12 +16,12 @@ no_ci: true
 # fetch nothing.
 commands:
   lint: >-
-    JAVA_HOME="${JAVA_HOME:-/home/user/tools/jdk-21.0.12.1+1}"
+    JAVA_HOME="${JAVA_HOME:-$HOME/tools/jdk-21.0.12.1+1}"
     GRADLE_OPTS="-Xmx512m"
     ./gradlew --no-daemon --console=plain -Dorg.gradle.jvmargs=-Xmx768m
     spotlessCheck
   test: >-
-    JAVA_HOME="${JAVA_HOME:-/home/user/tools/jdk-21.0.12.1+1}"
+    JAVA_HOME="${JAVA_HOME:-$HOME/tools/jdk-21.0.12.1+1}"
     GRADLE_OPTS="-Xmx512m"
     ./gradlew --no-daemon --console=plain -Dorg.gradle.jvmargs=-Xmx768m
     -Pcrforge.assetSource="${CRFORGE_ASSET_SOURCE:-cdn}"
