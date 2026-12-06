@@ -44,21 +44,4 @@ public record CardFrame(
 
   /** No card: an empty hand slot, or no next card. */
   public static final CardFrame NONE = new CardFrame("", 0, 0, false, false, 0, 0, false, false);
-
-  /**
-   * A card whose next play is not its hero form. Kept on purpose: crforge-render builds against
-   * this module live, and its tests construct frames with this signature, so removing it breaks
-   * them.
-   */
-  public CardFrame(
-      String name,
-      int cost,
-      int level,
-      boolean pending,
-      boolean available,
-      int evolutionCount,
-      int evolutionNeed,
-      boolean evolved) {
-    this(name, cost, level, pending, available, evolutionCount, evolutionNeed, evolved, false);
-  }
 }

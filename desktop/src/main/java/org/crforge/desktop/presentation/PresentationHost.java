@@ -165,7 +165,7 @@ public final class PresentationHost {
   /** A battle start, with the replay's tower skin data when the battle is a replay's. */
   private BattleStart start(int width, int height, int tick) {
     if (replay == null) {
-      return new BattleStart(width, height, tick);
+      return new BattleStart(width, height, tick, List.of(), 0, false);
     }
     List<TowerSkinFrame> skins = new ArrayList<>(replay.players().size());
     for (ReplaySkins.PlayerSkins player : replay.players()) {
