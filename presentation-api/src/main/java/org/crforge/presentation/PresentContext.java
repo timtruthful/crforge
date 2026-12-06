@@ -52,42 +52,4 @@ public record PresentContext(
       placement = PlacementPreview.NONE;
     }
   }
-
-  /**
-   * Where a refresh draws, with the selection and no deploy tiles or placement told. Kept on
-   * purpose: crforge-render builds against this module live, and its tests and harness construct
-   * contexts, so removing it breaks them.
-   */
-  public PresentContext(
-      int viewportX,
-      int viewportY,
-      int viewportWidth,
-      int viewportHeight,
-      int bottomSide,
-      int selectedSide,
-      int selectedSlot) {
-    this(
-        viewportX,
-        viewportY,
-        viewportWidth,
-        viewportHeight,
-        bottomSide,
-        selectedSide,
-        selectedSlot,
-        DeployArea.NONE,
-        PlacementPreview.NONE);
-  }
-
-  /** Where a refresh draws, with no card selected. */
-  public PresentContext(
-      int viewportX, int viewportY, int viewportWidth, int viewportHeight, int bottomSide) {
-    this(
-        viewportX,
-        viewportY,
-        viewportWidth,
-        viewportHeight,
-        bottomSide,
-        NO_SELECTION,
-        NO_SELECTION);
-  }
 }

@@ -91,38 +91,34 @@ class PresentationApiTest {
     plugin.pointerMoved(-5, 2000, false);
   }
 
-  /** That signature is held for crforge-render, whose tests construct hand cards. */
   @Test
-  @DisplayName(
-      "the CardFrame constructor from before the hero form tells it false; the canonical one holds"
-          + " it beside evolved")
+  @DisplayName("a hand card tells its hero form beside evolved, false for none")
   void heroForm() {
-    CardFrame knight = new CardFrame("Knight", 3, 11, false, true, 0, 0, false);
+    CardFrame knight = new CardFrame("Knight", 3, 11, false, true, 0, 0, false, false);
     assertThat(knight.hero()).isFalse();
     assertThat(CardFrame.NONE.hero()).isFalse();
-    assertThat(new CardFrame("Knight", 3, 11, false, true, 0, 0, false, false)).isEqualTo(knight);
     CardFrame hero = new CardFrame("MegaMinion", 3, 11, false, true, 0, 0, false, true);
     assertThat(hero.hero()).isTrue();
     assertThat(hero.evolved()).isFalse();
-    assertThat(hero).isNotEqualTo(new CardFrame("MegaMinion", 3, 11, false, true, 0, 0, false));
+    assertThat(hero)
+        .isNotEqualTo(new CardFrame("MegaMinion", 3, 11, false, true, 0, 0, false, false));
   }
 
-  /** Those signatures are held for crforge-render, whose tests and harness construct contexts. */
   @Test
-  @DisplayName(
-      "the context constructors from before the deploy tiles tell no tiles and no placement")
+  @DisplayName("a context or side told no deploy tiles or placement says none; told ones are kept")
   void contextWithoutDeployTiles() {
-    PresentContext selected = new PresentContext(10, 20, 300, 400, 0, 1, 2);
+    PresentContext selected = new PresentContext(10, 20, 300, 400, 0, 1, 2, null, null);
     assertThat(selected.selectedArea()).isSameAs(DeployArea.NONE);
     assertThat(selected.placement()).isSameAs(PlacementPreview.NONE);
-    assertThat(new PresentContext(10, 20, 300, 400, 1).selectedArea()).isSameAs(DeployArea.NONE);
-    assertThat(new PresentContext(10, 20, 300, 400, 0, 1, 2, null, null)).isEqualTo(selected);
+    assertThat(
+            new PresentContext(10, 20, 300, 400, 0, 1, 2, DeployArea.NONE, PlacementPreview.NONE))
+        .isEqualTo(selected);
     DeployArea area = new DeployArea(1, 2, 1, List.of(true, false));
     PlacementPreview placement = new PlacementPreview(0, 0, true, 500, 500, List.of());
     PresentContext told = new PresentContext(10, 20, 300, 400, 0, 1, 2, area, placement);
     assertThat(told.selectedArea()).isEqualTo(area);
     assertThat(told.placement()).isEqualTo(placement);
-    SideFrame side = new SideFrame(0, 0, 0, 0, List.of(), CardFrame.NONE, List.of(), 0);
+    SideFrame side = new SideFrame(0, 0, 0, 0, List.of(), CardFrame.NONE, List.of(), 0, null);
     assertThat(side.deployArea()).isSameAs(DeployArea.NONE);
     assertThat(
             new SideFrame(0, 0, 0, 0, List.of(), CardFrame.NONE, List.of(), 0, area).deployArea())
@@ -174,16 +170,6 @@ class PresentationApiTest {
     assertThat(PlacementPreview.NONE.tileX()).isNegative();
   }
 
-  /** That signature is held for crforge-render, whose tests construct contexts. */
-  @Test
-  @DisplayName("the constructor from before the selection says no card is selected")
-  void contextWithoutSelection() {
-    PresentContext context = new PresentContext(10, 20, 300, 400, 1);
-    assertThat(context.selectedSide()).isEqualTo(PresentContext.NO_SELECTION).isNegative();
-    assertThat(context.selectedSlot()).isEqualTo(PresentContext.NO_SELECTION);
-    assertThat(context).isEqualTo(new PresentContext(10, 20, 300, 400, 1, -1, -1));
-  }
-
   @Test
   @DisplayName("a projection maps a pixel back to the position it draws there, on each axis")
   void projectionRoundTrip() {
@@ -210,14 +196,11 @@ class PresentationApiTest {
         .isInstanceOf(IllegalArgumentException.class);
   }
 
-  /** Those signatures are held for crforge-render, whose tests and tools construct frames. */
   @Test
   @DisplayName(
-      "the constructors from before statuses, events, the level and attack timing default them to"
-          + " empty, no clone, no level, no attack timing")
-  void olderConstructors() {
-    assertThat(entity(1).statuses()).isEmpty();
-    assertThat(entity(1).isClone()).isFalse();
+      "an entity tells its level and attack timing; no attack timing is AttackFrame.NONE, never"
+          + " null")
+  void levelAndAttackTiming() {
     assertThat(entity(1).level()).isEqualTo(EntityFrame.NO_LEVEL);
     assertThat(entity(1).attack()).isEqualTo(AttackFrame.NONE);
     assertThat(withLevel(entity(1), 11).level()).isEqualTo(11);
@@ -228,47 +211,15 @@ class PresentationApiTest {
     assertThat(attacking.level()).isEqualTo(11);
     assertThat(AttackFrame.NONE.sequenceIndex()).isEqualTo(AttackFrame.NO_SEQUENCE_STEP);
     assertThatThrownBy(() -> withAttack(entity(1), null)).isInstanceOf(NullPointerException.class);
-    TickFrame frame = frame(List.of(entity(1)), List.of());
-    assertThat(frame.deaths()).isEmpty();
-    assertThat(frame.strikes()).isEmpty();
-    assertThat(frame.plays()).isEmpty();
   }
 
-  /** Those signatures are held for crforge-render, whose tests and tools construct frames. */
   @Test
   @DisplayName(
-      "the constructors from before the charge and forced animation tell no charge and none, and"
-          + " the frame from before dash moments tells none")
-  void olderConstructorsTellNoMotion() {
-    EntityFrame attacking = withAttack(entity(1), AttackFrame.NONE);
-    for (EntityFrame old : List.of(entity(1), withLevel(entity(1), 11), attacking)) {
-      assertThat(old.chargeProgress()).isEqualTo(EntityFrame.NO_CHARGE);
-      assertThat(old.charging()).isFalse();
-      assertThat(old.forcedAnimation()).isEqualTo(ForcedAnimationFrame.NONE);
-    }
-    List<CardPlayFrame> plays =
-        List.of(new CardPlayFrame(0, "Fireball", CardForm.BASIC, 9000, 25000, List.of()));
-    TickFrame frame =
-        new TickFrame(
-            7, 350, false, -1, List.of(), false, 1, List.of(), 0, 0, 0, 0, 0, List.of(), List.of(),
-            plays);
-    assertThat(frame.plays()).isEqualTo(plays);
-    assertThat(frame.dashes()).isEmpty();
-    assertThat(frame(List.of(), List.of()).dashes()).isEmpty();
-  }
-
-  /** Those signatures are held for crforge-render, whose tests and tools construct frames. */
-  @Test
-  @DisplayName(
-      "the constructors from before animation parameters tell none; the parameters are copied and"
-          + " unmodifiable; none is null")
+      "an entity's animation parameters are copied and unmodifiable, empty for none; none is"
+          + " null")
   void animationParameters() {
     EntityFrame rider = withCarrier(entity(1), 7);
-    for (EntityFrame old :
-        List.of(
-            entity(1), withLevel(entity(1), 11), withAttack(entity(1), AttackFrame.NONE), rider)) {
-      assertThat(old.animationParameters()).isEmpty();
-    }
+    assertThat(rider.animationParameters()).isEmpty();
     List<AnimationParameterFrame> set =
         new ArrayList<>(
             List.of(
@@ -291,28 +242,19 @@ class PresentationApiTest {
         .isInstanceOf(NullPointerException.class);
   }
 
-  /** Those signatures are held for crforge-render, whose tests and tools construct frames. */
   @Test
   @DisplayName(
-      "the constructors from before the maker tell none; a maker is its id, row name, kind and the"
-          + " unit's index and count in its batch, none of them null")
+      "a maker is its id, row name, kind and the unit's index and count in its batch, none of"
+          + " them null; MakerFrame.NONE stands for none")
   void maker() {
     EntityFrame rider = withCarrier(entity(1), 7);
     EntityFrame parameters =
         withParameters(rider, List.of(new AnimationParameterFrame("PropState", 2)));
-    for (EntityFrame old :
-        List.of(
-            entity(1),
-            withLevel(entity(1), 11),
-            withAttack(entity(1), AttackFrame.NONE),
-            rider,
-            parameters)) {
-      assertThat(old.maker()).isEqualTo(MakerFrame.NONE);
-    }
+    assertThat(parameters.maker()).isEqualTo(MakerFrame.NONE);
     assertThat(MakerFrame.NONE.id()).isEqualTo(MakerFrame.NO_MAKER);
     assertThat(MakerFrame.NONE.kind()).isEqualTo(MakerKind.NONE);
     assertThat(MakerFrame.NONE.name()).isEmpty();
-    MakerFrame witch = new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4);
+    MakerFrame witch = new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4, "");
     EntityFrame skeleton = withMaker(parameters, witch);
     assertThat(skeleton.maker()).isEqualTo(witch);
     assertThat(skeleton.carrierId()).isEqualTo(7);
@@ -320,43 +262,34 @@ class PresentationApiTest {
     assertThat(withMaker(parameters, MakerFrame.NONE)).isEqualTo(parameters);
     assertThat(skeleton).isNotEqualTo(parameters);
     assertThatThrownBy(() -> withMaker(parameters, null)).isInstanceOf(NullPointerException.class);
-    assertThatThrownBy(() -> new MakerFrame(9, null, MakerKind.SPAWN, 0, 1))
+    assertThatThrownBy(() -> new MakerFrame(9, null, MakerKind.SPAWN, 0, 1, ""))
         .isInstanceOf(NullPointerException.class);
-    assertThatThrownBy(() -> new MakerFrame(9, "Witch", null, 0, 1))
+    assertThatThrownBy(() -> new MakerFrame(9, "Witch", null, 0, 1, ""))
         .isInstanceOf(NullPointerException.class);
   }
 
-  /** That signature is held for crforge-render, whose tests construct makers. */
   @Test
-  @DisplayName(
-      "the maker constructor from before the row tells none; the row is never null and is part of"
-          + " the maker")
+  @DisplayName("a maker's row is never null and is part of the maker; none is empty")
   void makerRow() {
-    MakerFrame old = new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4);
-    assertThat(old.row()).isEmpty();
-    assertThat(old).isEqualTo(new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4, ""));
     assertThat(MakerFrame.NONE.row()).isEmpty();
     MakerFrame curse =
         new MakerFrame(5, "Skeleton", MakerKind.BUFF_DEATH_SPAWN, 0, 1, "GoblinCurse");
     assertThat(curse.row()).isEqualTo("GoblinCurse");
-    assertThat(curse).isNotEqualTo(new MakerFrame(5, "Skeleton", MakerKind.BUFF_DEATH_SPAWN, 0, 1));
+    assertThat(curse)
+        .isNotEqualTo(new MakerFrame(5, "Skeleton", MakerKind.BUFF_DEATH_SPAWN, 0, 1, ""));
     assertThatThrownBy(() -> new MakerFrame(9, "Witch", MakerKind.ACTION, 0, 1, null))
         .isInstanceOf(NullPointerException.class);
   }
 
-  /** Those signatures are held for crforge-render, whose tests and tools construct frames. */
   @Test
   @DisplayName(
-      "the constructors from before the character height and dash timers tell 0 and"
-          + " DashTimerFrame.NONE; the canonical one holds them beside the WARP tag")
+      "an entity tells its character height and dash timers beside the WARP tag; none is 0 and"
+          + " DashTimerFrame.NONE")
   void characterHeightAndDashTimers() {
-    MakerFrame witch = new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4);
+    MakerFrame witch = new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4, "");
     EntityFrame warping = withWarping(withMaker(withCarrier(entity(1), 7), witch), true);
-    for (EntityFrame old :
-        List.of(entity(1), withLevel(entity(1), 11), withCarrier(entity(1), 7), warping)) {
-      assertThat(old.characterHeight()).isZero();
-      assertThat(old.dashTimers()).isEqualTo(DashTimerFrame.NONE);
-    }
+    assertThat(warping.characterHeight()).isZero();
+    assertThat(warping.dashTimers()).isEqualTo(DashTimerFrame.NONE);
     DashTimerFrame timers = new DashTimerFrame(0, 350, 0);
     EntityFrame leaping = withLeap(warping, 3000, timers);
     assertThat(leaping.characterHeight()).isEqualTo(3000);
@@ -370,27 +303,15 @@ class PresentationApiTest {
     assertThatThrownBy(() -> withLeap(warping, 0, null)).isInstanceOf(NullPointerException.class);
   }
 
-  /** Those signatures are held for crforge-render, whose tests and tools construct frames. */
   @Test
-  @DisplayName(
-      "the constructors from before warping tell it false; the canonical one holds it beside the"
-          + " maker")
+  @DisplayName("an entity tells whether it is warping beside its maker")
   void warping() {
     EntityFrame rider = withCarrier(entity(1), 7);
     EntityFrame parameters =
         withParameters(rider, List.of(new AnimationParameterFrame("PropState", 2)));
-    MakerFrame witch = new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4);
+    MakerFrame witch = new MakerFrame(9, "Witch", MakerKind.SPAWN, 2, 4, "");
     EntityFrame made = withMaker(parameters, witch);
-    for (EntityFrame old :
-        List.of(
-            entity(1),
-            withLevel(entity(1), 11),
-            withAttack(entity(1), AttackFrame.NONE),
-            rider,
-            parameters,
-            made)) {
-      assertThat(old.warping()).isFalse();
-    }
+    assertThat(made.warping()).isFalse();
     EntityFrame flying = withWarping(made, true);
     assertThat(flying.warping()).isTrue();
     assertThat(flying.maker()).isEqualTo(witch);
@@ -400,19 +321,13 @@ class PresentationApiTest {
     assertThat(flying).isNotEqualTo(made);
   }
 
-  /** Those signatures are held for crforge-render, whose tests and tools construct frames. */
   @Test
-  @DisplayName(
-      "the constructors from before the carrier tell none; the carrier is the id of the character"
-          + " ridden on")
+  @DisplayName("the carrier is the id of the character ridden on, EntityFrame.NO_CARRIER for none")
   void carrier() {
     ForcedAnimationFrame forced =
         new ForcedAnimationFrame("ronin_play_deflect_animation", 1, 40, 500, 500);
     EntityFrame moving = withMotion(entity(1), 10_080, true, forced);
-    EntityFrame attacking = withAttack(entity(1), AttackFrame.NONE);
-    for (EntityFrame old : List.of(entity(1), withLevel(entity(1), 11), attacking, moving)) {
-      assertThat(old.carrierId()).isEqualTo(EntityFrame.NO_CARRIER);
-    }
+    assertThat(moving.carrierId()).isEqualTo(EntityFrame.NO_CARRIER);
     EntityFrame rider = withCarrier(moving, 7);
     assertThat(rider.carrierId()).isEqualTo(7);
     assertThat(rider.forcedAnimation()).isEqualTo(forced);
@@ -465,7 +380,8 @@ class PresentationApiTest {
             List.of(),
             List.of(),
             List.of(),
-            dashes);
+            dashes,
+            List.of());
     dashes.clear();
     assertThat(frame.dashes())
         .extracting(DashFrame::moment)
@@ -475,20 +391,17 @@ class PresentationApiTest {
     assertThatThrownBy(() -> new DashFrame(1, null)).isInstanceOf(NullPointerException.class);
   }
 
-  /** The frame without area hit passes is held for crforge-render, whose tests construct frames. */
   @Test
   @DisplayName(
-      "a frame tells its area hit passes, copied and unmodifiable; the constructors from before"
-          + " them tell none; a pass's name is never null")
+      "a frame tells its area hit passes, copied and unmodifiable, empty for none; a pass's name is"
+          + " never null")
   void areaHitPasses() {
     List<DashFrame> dashes = List.of(new DashFrame(1, DashMoment.STARTED));
     TickFrame before =
         new TickFrame(
             7, 350, false, -1, List.of(), false, 1, List.of(), 0, 0, 0, 0, 0, List.of(), List.of(),
-            List.of(), dashes);
+            List.of(), dashes, List.of());
     assertThat(before.areaHitPasses()).isEmpty();
-    assertThat(before.dashes()).isEqualTo(dashes);
-    assertThat(frame(List.of(), List.of()).areaHitPasses()).isEmpty();
 
     List<AreaHitPassFrame> passes =
         new ArrayList<>(
@@ -502,41 +415,12 @@ class PresentationApiTest {
     passes.clear();
     assertThat(frame.areaHitPasses()).extracting(AreaHitPassFrame::id).containsExactly(3, 4);
     assertThat(frame.areaHitPasses().get(0).name()).isEqualTo("Poison");
+    assertThat(frame.dashes()).isEqualTo(dashes);
     assertThat(frame).isNotEqualTo(before);
     assertThatThrownBy(() -> frame.areaHitPasses().clear())
         .isInstanceOf(UnsupportedOperationException.class);
     assertThatThrownBy(() -> new AreaHitPassFrame(1, null, 0, 0))
         .isInstanceOf(NullPointerException.class);
-  }
-
-  /** That signature is held for crforge-render, whose tests construct frames with events. */
-  @Test
-  @DisplayName("the constructor from before card plays tells its events and no play")
-  void eventsWithoutPlays() {
-    List<DeathFrame> deaths = List.of(new DeathFrame(1, "Knight", 0, 10, 20, DeathCause.KILLED));
-    List<StrikeFrame> strikes = List.of(new StrikeFrame(1, 2, true));
-    TickFrame frame =
-        new TickFrame(
-            7, 350, false, -1, List.of(), false, 1, List.of(), 0, 0, 0, 0, 0, deaths, strikes);
-    assertThat(frame.deaths()).isEqualTo(deaths);
-    assertThat(frame.strikes()).isEqualTo(strikes);
-    assertThat(frame.plays()).isEmpty();
-    assertThat(frame)
-        .isEqualTo(
-            new TickFrame(
-                7, 350, false, -1, List.of(), false, 1, List.of(), 0, 0, 0, 0, 0, deaths, strikes,
-                List.of()));
-  }
-
-  /** That signature is held for crforge-render, whose tests and harness construct starts. */
-  @Test
-  @DisplayName("the start from before tower skins is no replay's and tells no skin")
-  void startWithoutSkins() {
-    BattleStart start = new BattleStart(18_000, 32_000, 5);
-    assertThat(start.towerSkins()).isEmpty();
-    assertThat(start.rndSeed()).isZero();
-    assertThat(start.replay()).isFalse();
-    assertThat(start).isEqualTo(new BattleStart(18_000, 32_000, 5, List.of(), 0, false));
   }
 
   @Test
@@ -581,7 +465,9 @@ class PresentationApiTest {
             0,
             List.of(),
             List.of(),
-            new ArrayList<>(List.of(play)));
+            new ArrayList<>(List.of(play)),
+            List.of(),
+            List.of());
     units.clear();
 
     assertThat(play.unitIds()).containsExactly(1_000_007, 1_000_008, 1_000_009);
@@ -602,39 +488,11 @@ class PresentationApiTest {
     List<DeathFrame> deaths =
         new ArrayList<>(List.of(new DeathFrame(1, "Knight", 0, 10, 20, DeathCause.KILLED)));
     List<StrikeFrame> strikes = new ArrayList<>(List.of(new StrikeFrame(1, 2, true)));
-    EntityFrame old = entity(1);
-    EntityFrame entity =
-        new EntityFrame(
-            old.id(),
-            old.kind(),
-            old.side(),
-            old.name(),
-            old.x(),
-            old.y(),
-            old.radius(),
-            old.hitPoints(),
-            old.maxHitPoints(),
-            old.shield(),
-            old.maxShield(),
-            old.air(),
-            old.king(),
-            old.state(),
-            old.deploying(),
-            old.hidden(),
-            old.hasTarget(),
-            old.targetX(),
-            old.targetY(),
-            old.headingX(),
-            old.headingY(),
-            old.aimX(),
-            old.aimY(),
-            old.height(),
-            statuses,
-            false);
-    assertThat(entity.level()).as("the constructor from before the level").isZero();
+    EntityFrame entity = withStatuses(entity(1), statuses);
     TickFrame frame =
         new TickFrame(
-            7, 350, false, -1, List.of(), false, 1, List.of(), 0, 0, 0, 0, 0, deaths, strikes);
+            7, 350, false, -1, List.of(), false, 1, List.of(), 0, 0, 0, 0, 0, deaths, strikes,
+            List.of(), List.of(), List.of());
     statuses.clear();
     deaths.clear();
     strikes.clear();
@@ -701,7 +559,8 @@ class PresentationApiTest {
     hand.add(CardFrame.NONE);
     List<AbilityFrame> abilities = new ArrayList<>();
     abilities.add(AbilityFrame.NONE);
-    SideFrame side = new SideFrame(0, 50_000, 5, 1, hand, CardFrame.NONE, abilities, 0);
+    SideFrame side =
+        new SideFrame(0, 50_000, 5, 1, hand, CardFrame.NONE, abilities, 0, DeployArea.NONE);
     List<SideFrame> sides = new ArrayList<>();
     sides.add(side);
     TickFrame frame = frame(List.of(), sides);
@@ -720,97 +579,137 @@ class PresentationApiTest {
         .isInstanceOf(UnsupportedOperationException.class);
   }
 
-  /** The entity at the given level, built with the constructor from before attack timing. */
-  private static EntityFrame withLevel(EntityFrame old, int level) {
-    return new EntityFrame(
-        old.id(),
-        old.kind(),
-        old.side(),
-        old.name(),
-        old.x(),
-        old.y(),
-        old.radius(),
-        old.hitPoints(),
-        old.maxHitPoints(),
-        old.shield(),
-        old.maxShield(),
-        old.air(),
-        old.king(),
-        old.state(),
-        old.deploying(),
-        old.hidden(),
-        old.hasTarget(),
-        old.targetX(),
-        old.targetY(),
-        old.headingX(),
-        old.headingY(),
-        old.aimX(),
-        old.aimY(),
-        old.height(),
-        old.statuses(),
+  private static EntityFrame withStatuses(EntityFrame old, List<StatusFrame> statuses) {
+    return copy(
+        old,
+        statuses,
         old.isClone(),
-        level);
+        old.level(),
+        old.attack(),
+        old.chargeProgress(),
+        old.charging(),
+        old.forcedAnimation(),
+        old.carrierId(),
+        old.animationParameters(),
+        old.maker(),
+        old.warping(),
+        old.characterHeight(),
+        old.dashTimers());
   }
 
-  /** The entity with the given attack timing, built with the record's own constructor. */
+  private static EntityFrame withLevel(EntityFrame old, int level) {
+    return copy(
+        old,
+        old.statuses(),
+        old.isClone(),
+        level,
+        old.attack(),
+        old.chargeProgress(),
+        old.charging(),
+        old.forcedAnimation(),
+        old.carrierId(),
+        old.animationParameters(),
+        old.maker(),
+        old.warping(),
+        old.characterHeight(),
+        old.dashTimers());
+  }
+
   private static EntityFrame withAttack(EntityFrame old, AttackFrame attack) {
-    return new EntityFrame(
-        old.id(),
-        old.kind(),
-        old.side(),
-        old.name(),
-        old.x(),
-        old.y(),
-        old.radius(),
-        old.hitPoints(),
-        old.maxHitPoints(),
-        old.shield(),
-        old.maxShield(),
-        old.air(),
-        old.king(),
-        old.state(),
-        old.deploying(),
-        old.hidden(),
-        old.hasTarget(),
-        old.targetX(),
-        old.targetY(),
-        old.headingX(),
-        old.headingY(),
-        old.aimX(),
-        old.aimY(),
-        old.height(),
+    return copy(
+        old,
         old.statuses(),
         old.isClone(),
         old.level(),
-        attack);
+        attack,
+        old.chargeProgress(),
+        old.charging(),
+        old.forcedAnimation(),
+        old.carrierId(),
+        old.animationParameters(),
+        old.maker(),
+        old.warping(),
+        old.characterHeight(),
+        old.dashTimers());
+  }
+
+  private static EntityFrame withMotion(
+      EntityFrame old, int chargeProgress, boolean charging, ForcedAnimationFrame forced) {
+    return copy(
+        old,
+        old.statuses(),
+        old.isClone(),
+        old.level(),
+        old.attack(),
+        chargeProgress,
+        charging,
+        forced,
+        old.carrierId(),
+        old.animationParameters(),
+        old.maker(),
+        old.warping(),
+        old.characterHeight(),
+        old.dashTimers());
+  }
+
+  private static EntityFrame withCarrier(EntityFrame old, int carrierId) {
+    return copy(
+        old,
+        old.statuses(),
+        old.isClone(),
+        old.level(),
+        old.attack(),
+        old.chargeProgress(),
+        old.charging(),
+        old.forcedAnimation(),
+        carrierId,
+        old.animationParameters(),
+        old.maker(),
+        old.warping(),
+        old.characterHeight(),
+        old.dashTimers());
+  }
+
+  private static EntityFrame withParameters(
+      EntityFrame old, List<AnimationParameterFrame> parameters) {
+    return copy(
+        old,
+        old.statuses(),
+        old.isClone(),
+        old.level(),
+        old.attack(),
+        old.chargeProgress(),
+        old.charging(),
+        old.forcedAnimation(),
+        old.carrierId(),
+        parameters,
+        old.maker(),
+        old.warping(),
+        old.characterHeight(),
+        old.dashTimers());
+  }
+
+  private static EntityFrame withMaker(EntityFrame old, MakerFrame maker) {
+    return copy(
+        old,
+        old.statuses(),
+        old.isClone(),
+        old.level(),
+        old.attack(),
+        old.chargeProgress(),
+        old.charging(),
+        old.forcedAnimation(),
+        old.carrierId(),
+        old.animationParameters(),
+        maker,
+        old.warping(),
+        old.characterHeight(),
+        old.dashTimers());
   }
 
   private static EntityFrame withWarping(EntityFrame old, boolean warping) {
-    return new EntityFrame(
-        old.id(),
-        old.kind(),
-        old.side(),
-        old.name(),
-        old.x(),
-        old.y(),
-        old.radius(),
-        old.hitPoints(),
-        old.maxHitPoints(),
-        old.shield(),
-        old.maxShield(),
-        old.air(),
-        old.king(),
-        old.state(),
-        old.deploying(),
-        old.hidden(),
-        old.hasTarget(),
-        old.targetX(),
-        old.targetY(),
-        old.headingX(),
-        old.headingY(),
-        old.aimX(),
-        old.aimY(),
-        old.height(),
+    return copy(
+        old,
         old.statuses(),
         old.isClone(),
         old.level(),
@@ -821,36 +720,15 @@ class PresentationApiTest {
         old.carrierId(),
         old.animationParameters(),
         old.maker(),
-        warping);
+        warping,
+        old.characterHeight(),
+        old.dashTimers());
   }
 
   private static EntityFrame withLeap(
       EntityFrame old, int characterHeight, DashTimerFrame dashTimers) {
-    return new EntityFrame(
-        old.id(),
-        old.kind(),
-        old.side(),
-        old.name(),
-        old.x(),
-        old.y(),
-        old.radius(),
-        old.hitPoints(),
-        old.maxHitPoints(),
-        old.shield(),
-        old.maxShield(),
-        old.air(),
-        old.king(),
-        old.state(),
-        old.deploying(),
-        old.hidden(),
-        old.hasTarget(),
-        old.targetX(),
-        old.targetY(),
-        old.headingX(),
-        old.headingY(),
-        old.aimX(),
-        old.aimY(),
-        old.height(),
+    return copy(
+        old,
         old.statuses(),
         old.isClone(),
         old.level(),
@@ -866,7 +744,25 @@ class PresentationApiTest {
         dashTimers);
   }
 
-  private static EntityFrame withMaker(EntityFrame old, MakerFrame maker) {
+  /**
+   * The entity with the fields told after its position and height, built with the record's own
+   * constructor.
+   */
+  private static EntityFrame copy(
+      EntityFrame old,
+      List<StatusFrame> statuses,
+      boolean isClone,
+      int level,
+      AttackFrame attack,
+      int chargeProgress,
+      boolean charging,
+      ForcedAnimationFrame forcedAnimation,
+      int carrierId,
+      List<AnimationParameterFrame> animationParameters,
+      MakerFrame maker,
+      boolean warping,
+      int characterHeight,
+      DashTimerFrame dashTimers) {
     return new EntityFrame(
         old.id(),
         old.kind(),
@@ -892,132 +788,28 @@ class PresentationApiTest {
         old.aimX(),
         old.aimY(),
         old.height(),
-        old.statuses(),
-        old.isClone(),
-        old.level(),
-        old.attack(),
-        old.chargeProgress(),
-        old.charging(),
-        old.forcedAnimation(),
-        old.carrierId(),
-        old.animationParameters(),
-        maker);
-  }
-
-  private static EntityFrame withParameters(
-      EntityFrame old, List<AnimationParameterFrame> parameters) {
-    return new EntityFrame(
-        old.id(),
-        old.kind(),
-        old.side(),
-        old.name(),
-        old.x(),
-        old.y(),
-        old.radius(),
-        old.hitPoints(),
-        old.maxHitPoints(),
-        old.shield(),
-        old.maxShield(),
-        old.air(),
-        old.king(),
-        old.state(),
-        old.deploying(),
-        old.hidden(),
-        old.hasTarget(),
-        old.targetX(),
-        old.targetY(),
-        old.headingX(),
-        old.headingY(),
-        old.aimX(),
-        old.aimY(),
-        old.height(),
-        old.statuses(),
-        old.isClone(),
-        old.level(),
-        old.attack(),
-        old.chargeProgress(),
-        old.charging(),
-        old.forcedAnimation(),
-        old.carrierId(),
-        parameters);
-  }
-
-  private static EntityFrame withCarrier(EntityFrame old, int carrierId) {
-    return new EntityFrame(
-        old.id(),
-        old.kind(),
-        old.side(),
-        old.name(),
-        old.x(),
-        old.y(),
-        old.radius(),
-        old.hitPoints(),
-        old.maxHitPoints(),
-        old.shield(),
-        old.maxShield(),
-        old.air(),
-        old.king(),
-        old.state(),
-        old.deploying(),
-        old.hidden(),
-        old.hasTarget(),
-        old.targetX(),
-        old.targetY(),
-        old.headingX(),
-        old.headingY(),
-        old.aimX(),
-        old.aimY(),
-        old.height(),
-        old.statuses(),
-        old.isClone(),
-        old.level(),
-        old.attack(),
-        old.chargeProgress(),
-        old.charging(),
-        old.forcedAnimation(),
-        carrierId);
-  }
-
-  private static EntityFrame withMotion(
-      EntityFrame old, int chargeProgress, boolean charging, ForcedAnimationFrame forced) {
-    return new EntityFrame(
-        old.id(),
-        old.kind(),
-        old.side(),
-        old.name(),
-        old.x(),
-        old.y(),
-        old.radius(),
-        old.hitPoints(),
-        old.maxHitPoints(),
-        old.shield(),
-        old.maxShield(),
-        old.air(),
-        old.king(),
-        old.state(),
-        old.deploying(),
-        old.hidden(),
-        old.hasTarget(),
-        old.targetX(),
-        old.targetY(),
-        old.headingX(),
-        old.headingY(),
-        old.aimX(),
-        old.aimY(),
-        old.height(),
-        old.statuses(),
-        old.isClone(),
-        old.level(),
-        old.attack(),
+        statuses,
+        isClone,
+        level,
+        attack,
         chargeProgress,
         charging,
-        forced);
+        forcedAnimation,
+        carrierId,
+        animationParameters,
+        maker,
+        warping,
+        characterHeight,
+        dashTimers);
   }
 
   private static TickFrame frame(List<EntityFrame> entities, List<SideFrame> sides) {
-    return new TickFrame(7, 350, false, -1, entities, false, 1, sides, 0, 0, 0, 0, 0);
+    return new TickFrame(
+        7, 350, false, -1, entities, false, 1, sides, 0, 0, 0, 0, 0, List.of(), List.of(),
+        List.of(), List.of(), List.of());
   }
 
+  /** A standing troop that tells nothing past its position: every later field is its none. */
   private static EntityFrame entity(int id) {
     return new EntityFrame(
         id,
@@ -1043,6 +835,19 @@ class PresentationApiTest {
         0,
         0,
         0,
-        0);
+        0,
+        List.of(),
+        false,
+        EntityFrame.NO_LEVEL,
+        AttackFrame.NONE,
+        EntityFrame.NO_CHARGE,
+        false,
+        ForcedAnimationFrame.NONE,
+        EntityFrame.NO_CARRIER,
+        List.of(),
+        MakerFrame.NONE,
+        false,
+        0,
+        DashTimerFrame.NONE);
   }
 }

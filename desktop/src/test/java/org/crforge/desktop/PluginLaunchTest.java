@@ -67,13 +67,13 @@ class PluginLaunchTest {
   @Test
   @DisplayName("a compatible jar is taken, and the host draws with the plugin it names")
   void compatible(@TempDir Path dir) throws IOException {
-    Path jar = jar(dir.resolve("renderer.jar"), PresentationApi.VERSION, true);
+    Path jar = jar(dir.resolve("plugin.jar"), PresentationApi.VERSION, true);
 
     ClassLoader loader = launch("--plugin", jar.toString());
 
     assertThat(loader).isNotNull().isNotSameAs(PluginLaunchTest.class.getClassLoader());
     assertThat(out.toString(StandardCharsets.UTF_8))
-        .contains("renderer.jar")
+        .contains("plugin.jar")
         .contains(PresentationApi.VERSION);
     assertThat(err.size()).isZero();
 
@@ -95,11 +95,11 @@ class PluginLaunchTest {
   @DisplayName("a jar built for a newer API is refused, naming both versions and what to update")
   void newerApi(@TempDir Path dir) throws IOException {
     String newer = PresentationApi.MAJOR + "." + (PresentationApi.MINOR + 1);
-    Path jar = jar(dir.resolve("renderer.jar"), newer, true);
+    Path jar = jar(dir.resolve("plugin.jar"), newer, true);
     assertThat(launch("--plugin", jar.toString())).isNull();
     assertThat(err())
         .contains("Presentation plugin")
-        .contains("renderer.jar")
+        .contains("plugin.jar")
         .contains("refused")
         .contains(newer)
         .contains(PresentationApi.VERSION)

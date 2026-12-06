@@ -33,13 +33,4 @@ public record BattleStart(
   public BattleStart {
     towerSkins = List.copyOf(towerSkins);
   }
-
-  /**
-   * A battle that is no replay's, with no tower skin data. Kept on purpose: crforge-render builds
-   * against this module live, and its tests and harness tools construct starts with this signature,
-   * so removing it breaks them.
-   */
-  public BattleStart(int arenaWidthUnits, int arenaHeightUnits, int tick) {
-    this(arenaWidthUnits, arenaHeightUnits, tick, List.of(), 0, false);
-  }
 }

@@ -79,7 +79,13 @@ class TowerSkinsHostTest {
     assertThat(start.towerSkins()).isEmpty();
     assertThat(start)
         .isEqualTo(
-            new BattleStart(start.arenaWidthUnits(), start.arenaHeightUnits(), start.tick()));
+            new BattleStart(
+                start.arenaWidthUnits(),
+                start.arenaHeightUnits(),
+                start.tick(),
+                List.of(),
+                0,
+                false));
   }
 
   private static URLClassLoader recordingPlugin(Path services) throws IOException {

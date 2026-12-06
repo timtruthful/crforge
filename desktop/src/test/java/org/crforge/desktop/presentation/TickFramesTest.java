@@ -41,6 +41,7 @@ import org.crforge.presentation.AbilityFrame;
 import org.crforge.presentation.AbilityState;
 import org.crforge.presentation.AttackFrame;
 import org.crforge.presentation.CardFrame;
+import org.crforge.presentation.DeployArea;
 import org.crforge.presentation.EntityFrame;
 import org.crforge.presentation.EntityKind;
 import org.crforge.presentation.EntityState;
@@ -147,15 +148,16 @@ class TickFramesTest {
                 5,
                 2,
                 List.of(
-                    new CardFrame("Knight", 3, 11, false, true, 1, 2, false),
+                    new CardFrame("Knight", 3, 11, false, true, 1, 2, false, false),
                     CardFrame.NONE,
-                    new CardFrame("Arrows", 3, 9, true, false, 2, 2, true),
+                    new CardFrame("Arrows", 3, 9, true, false, 2, 2, true, false),
                     CardFrame.NONE),
-                new CardFrame("Giant", 5, 11, false, false, 0, 0, false),
+                new CardFrame("Giant", 5, 11, false, false, 0, 0, false, false),
                 List.of(
                     new AbilityFrame("Monk", 1, AbilityState.ON_COOLDOWN, 4_000, -1, true, false),
                     AbilityFrame.NONE),
-                1_500),
+                1_500,
+                DeployArea.NONE),
             new SideFrame(
                 1,
                 0,
@@ -164,7 +166,8 @@ class TickFramesTest {
                 List.of(CardFrame.NONE, CardFrame.NONE),
                 CardFrame.NONE,
                 List.of(AbilityFrame.NONE, AbilityFrame.NONE),
-                0));
+                0,
+                DeployArea.NONE));
   }
 
   @Test

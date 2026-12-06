@@ -48,29 +48,4 @@ public record SideFrame(
       deployArea = DeployArea.NONE;
     }
   }
-
-  /**
-   * A side with no deploy area told. Kept on purpose: crforge-render builds against this module
-   * live, and its tests construct sides with this signature, so removing it breaks them.
-   */
-  public SideFrame(
-      int side,
-      int elixir,
-      int wholeElixir,
-      int crowns,
-      List<CardFrame> hand,
-      CardFrame next,
-      List<AbilityFrame> abilities,
-      int nextCardCooldownLeftMs) {
-    this(
-        side,
-        elixir,
-        wholeElixir,
-        crowns,
-        hand,
-        next,
-        abilities,
-        nextCardCooldownLeftMs,
-        DeployArea.NONE);
-  }
 }

@@ -40,9 +40,6 @@ public record AttackFrame(
   /** The sequence index of no active step. */
   public static final int NO_SEQUENCE_STEP = -1;
 
-  /**
-   * No attack timing: that of a projectile or area effect, and of a frame built without one by the
-   * constructors from before it.
-   */
+  /** No attack timing: that of a projectile or area effect, and of a frame built without one. */
   public static final AttackFrame NONE = new AttackFrame(0, 0, 0, 0, 0, NO_SEQUENCE_STEP);
 }

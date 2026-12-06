@@ -49,12 +49,4 @@ public record MakerFrame(int id, String name, MakerKind kind, int index, int cou
     java.util.Objects.requireNonNull(kind, "kind; MakerKind.NONE stands for none");
     java.util.Objects.requireNonNull(row, "row; empty stands for none");
   }
-
-  /**
-   * A maker with no row told (empty). Kept on purpose: crforge-render builds against this module
-   * live, and its tests construct makers with this signature, so removing it breaks them.
-   */
-  public MakerFrame(int id, String name, MakerKind kind, int index, int count) {
-    this(id, name, kind, index, count, "");
-  }
 }
