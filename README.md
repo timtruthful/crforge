@@ -155,20 +155,6 @@ The arena can be drawn by a presentation plugin instead of the built-in visualiz
 
 crforge checks the jar before loading anything of it. A jar declares, in its manifest, the presentation API version it was built for (`Crforge-Presentation-Api: <major>.<minor>`), and crforge runs one built for its own major version and its own minor version or an older one. A jar built for another major version or a newer minor, one that declares no version, a file that is missing or no jar, and a jar that names no plugin are refused: the launch stops with a message that names the jar and says why and what to update, and exits with code 4. Without `--plugin`, crforge runs as it always has. More in [Presentation plugins](docs/architecture.md#presentation-plugins).
 
-### On Windows, from a plain clone
-
-You need Git and a Java 21 JDK (for example Eclipse Temurin 21), with `JAVA_HOME` set to it. Put the jar you downloaded at a path without spaces, such as `C:\crforge-plugins\renderer.jar`. In Command Prompt:
-
-```bat
-git clone https://github.com/timtruthful/crforge.git
-cd crforge
-gradlew.bat :desktop:run -Pcrforge.assetSource=cdn --args="--plugin C:\crforge-plugins\renderer.jar"
-```
-
-In PowerShell, run it as `.\gradlew.bat` and quote the property, which PowerShell would otherwise split at its dot: `.\gradlew.bat :desktop:run "-Pcrforge.assetSource=cdn" --args="--plugin C:\crforge-plugins\renderer.jar"`.
-
-The first run downloads Gradle and the game's files (`cdn` is the opt-in to fetch them from the game's asset CDN) and builds the game tables in `%USERPROFILE%\.crforge`, which takes a while; later runs start at once. To watch the example replay with the plugin, add `--replay` and the replay's full path inside the same quotes: `--args="--plugin C:\crforge-plugins\renderer.jar --replay C:\crforge\examples\17.456.261206\battles\scripted_ladder\scenario.json"` for a clone in `C:\crforge`.
-
 ## Modules
 
 | Module        | Description                                                                                 |
